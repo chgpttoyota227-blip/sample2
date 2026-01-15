@@ -9,12 +9,12 @@ SCREEN_W = GRID_W * CELL
 SCREEN_H = GRID_H * CELL + UI_H
 MOVE_MS = 120
 
-BG = (18, 20, 24)
-UI_BG = (28, 32, 38)
-SNAKE = (80, 220, 140)
+BG = (255, 255, 255)
+UI_BG = (255, 255, 255)
+SNAKE = (0, 0, 0)
 FOOD = (240, 90, 90)
-TEXT = (230, 230, 230)
-MUTED = (160, 170, 180)
+TEXT = (0, 0, 0)
+MUTED = (70, 70, 70)
 
 
 def spawn_food(snake):
@@ -36,7 +36,7 @@ def reset_state():
 def main():
     pg.init()
     screen = pg.display.set_mode((SCREEN_W, SCREEN_H))
-    pg.display.set_caption("Snake")
+    pg.display.set_caption("JeryGame001")
     clock = pg.time.Clock()
     font = pg.font.Font(None, 18)
 
@@ -99,7 +99,7 @@ def main():
         pg.draw.rect(screen, UI_BG, pg.Rect(0, 0, SCREEN_W, UI_H))
         score_text = font.render(f"Score: {score}", True, TEXT)
         screen.blit(score_text, (10, 10))
-        author_text = font.render("Author: JERY002", True, MUTED)
+        author_text = font.render("Author: JeryGame001", True, MUTED)
         author_rect = author_text.get_rect(topright=(SCREEN_W - 10, 10))
         screen.blit(author_text, author_rect)
 
