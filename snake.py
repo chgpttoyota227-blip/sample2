@@ -2,16 +2,19 @@ import random
 import pygame as pg
 
 CELL = 20
-GRID_W = 30
-GRID_H = 20
+GRID_W = 5
+GRID_H = 5
+UI_H = 40
 SCREEN_W = GRID_W * CELL
-SCREEN_H = GRID_H * CELL
+SCREEN_H = GRID_H * CELL + UI_H
 MOVE_MS = 120
 
 BG = (18, 20, 24)
+UI_BG = (28, 32, 38)
 SNAKE = (80, 220, 140)
 FOOD = (240, 90, 90)
 TEXT = (230, 230, 230)
+MUTED = (160, 170, 180)
 
 
 def spawn_food(snake):
@@ -35,7 +38,7 @@ def main():
     screen = pg.display.set_mode((SCREEN_W, SCREEN_H))
     pg.display.set_caption("Snake")
     clock = pg.time.Clock()
-    font = pg.font.Font(None, 32)
+    font = pg.font.Font(None, 18)
 
     snake, direction, pending, food, score = reset_state()
     game_over = False
@@ -93,27 +96,31 @@ def main():
 
         screen.fill(BG)
 
+        pg.draw.rect(screen, UI_BG, pg.Rect(0, 0, SCREEN_W, UI_H))
+        score_text = font.render(f"Score: {score}", True, TEXT)
+        screen.blit(score_text, (10, 10))
+        author_text = font.render("Author: JERY002", True, MUTED)
+        author_rect = author_text.get_rect(topright=(SCREEN_W - 10, 10))
+        screen.blit(author_text, author_rect)
+
         fx, fy = food
         pg.draw.rect(
             screen,
             FOOD,
-            pg.Rect(fx * CELL, fy * CELL, CELL, CELL),
+            pg.Rect(fx * CELL, fy * CELL + UI_H, CELL, CELL),
         )
 
         for x, y in snake:
             pg.draw.rect(
                 screen,
                 SNAKE,
-                pg.Rect(x * CELL, y * CELL, CELL, CELL),
+                pg.Rect(x * CELL, y * CELL + UI_H, CELL, CELL),
             )
-
-        score_text = font.render(f"Score: {score}", True, TEXT)
-        screen.blit(score_text, (10, 10))
 
         if game_over:
             msg = "Game Over - Press R or Space"
             text = font.render(msg, True, TEXT)
-            rect = text.get_rect(center=(SCREEN_W // 2, SCREEN_H // 2))
+            rect = text.get_rect(center=(SCREEN_W // 2, UI_H + (GRID_H * CELL) // 2))
             screen.blit(text, rect)
 
         pg.display.flip()
